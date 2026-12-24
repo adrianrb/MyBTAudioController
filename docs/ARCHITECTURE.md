@@ -3,8 +3,8 @@
 # Architecture
 
 PEI-P9001 Controller is a single-module, single-activity Android app written in
-Java. It depends only on Android platform APIs; `build.gradle` declares no
-third-party libraries.
+Java. The app has no third-party runtime dependencies; `build.gradle` declares
+third-party libraries only for tests.
 
 ## Source layout
 
@@ -23,6 +23,10 @@ res/values/colors.xml, res/values/styles.xml
     Colors and platform Material Light theme
 res/drawable/ic_headphones.xml
     Vector launcher/app icon
+src/test/java/com/peining/peip9001/
+    JUnit logic tests + Robolectric/Mockito MainActivity tests
+src/androidTest/java/com/peining/peip9001/
+    AndroidX Test/Espresso on-device tests
 ```
 
 `build.gradle` intentionally maps `src/main/java` for Java, `res/` at the
@@ -96,5 +100,10 @@ stop. There is no background service, worker, or persistence layer.
   array paths.
 - `registerReceiver` uses `Context.RECEIVER_NOT_EXPORTED` on Android 13+.
 - `getParcelableExtra` uses the typed overload on Android 13+.
-- The app has no unit tests or instrumentation tests. The only automated checks
-  are the Gradle build and Android lint.
+- Verification includes 85 JVM unit tests (`testDebugUnitTest`: pure logic plus
+  Robolectric/Mockito `MainActivity` flows) and 9 instrumented tests
+  (`connectedDebugAndroidTest`: UI, intents, media/volume, permissions,
+  lifecycle, and real Bluetooth scan on an unlocked device), in addition to the
+  Gradle build and Android lint.
+- `MainActivity` exposes package-private static helpers (`requiredPermissionsForSdk`,
+  `propertyNames`, `bytesToHex`) so pure JUnit tests can cover them directly.

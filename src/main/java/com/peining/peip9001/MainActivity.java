@@ -304,7 +304,11 @@ public class MainActivity extends Activity {
     }
 
     private String[] requiredPermissions() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        return requiredPermissionsForSdk(Build.VERSION.SDK_INT);
+    }
+
+    static String[] requiredPermissionsForSdk(int sdkInt) {
+        if (sdkInt >= Build.VERSION_CODES.S) {
             return new String[] {
                     Manifest.permission.BLUETOOTH_SCAN,
                     Manifest.permission.BLUETOOTH_CONNECT
@@ -850,7 +854,7 @@ public class MainActivity extends Activity {
         return (characteristic.getProperties() & property) != 0;
     }
 
-    private static String propertyNames(int properties) {
+    static String propertyNames(int properties) {
         List<String> names = new ArrayList<>();
         if ((properties & BluetoothGattCharacteristic.PROPERTY_READ) != 0) names.add("READ");
         if ((properties & BluetoothGattCharacteristic.PROPERTY_WRITE) != 0) names.add("WRITE");
@@ -868,7 +872,7 @@ public class MainActivity extends Activity {
         return names.isEmpty() ? "—" : String.join(", ", names);
     }
 
-    private static String bytesToHex(byte[] value) {
+    static String bytesToHex(byte[] value) {
         if (value == null || value.length == 0) {
             return "—";
         }

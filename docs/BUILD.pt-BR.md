@@ -60,12 +60,22 @@ Saída do build:
 build/outputs/apk/debug/PEIP9001Controller-debug.apk
 ```
 
-`build/` é ignorado pelo Git. Atualmente não há fontes de testes unitários; o
-comando padrão de teste existe, mas não tem nada para executar:
+`build/` é ignorado pelo Git. Execute testes unitários JVM e testes de
+instrumentação no dispositivo com:
 
 ```bat
 gradlew.bat testDebugUnitTest
+gradlew.bat connectedDebugAndroidTest
 ```
+
+- `src/test` contém testes JUnit 4 + Robolectric + Mockito (lógica pura e
+  `MainActivity` com framework Android/objetos Bluetooth simulados).
+- `src/androidTest` contém testes AndroidX Test/Espresso/UIAutomator que exigem
+  um dispositivo Android conectado com a tela desbloqueada. Testes de
+  instrumentação podem ligar o Bluetooth e alterar o volume de `STREAM_MUSIC`,
+  restaurando o estado quando possível.
+- Ambos os conjuntos de testes rodam neste host com `gradlew.bat` e um
+  dispositivo moto g14 (Android 14) conectado.
 
 ## Controle de versão
 
@@ -89,7 +99,14 @@ gradlew.bat bumpVersion
 - `sourceSets.main` mapeia `src/main/java`, `res/` da raiz e
   `src/main/AndroidManifest.xml`.
 - `compileOptions` define compatibilidade Java 17.
-- Nenhuma dependência de terceiros é declarada.
+- O app não possui dependências de runtime de terceiros.
+- Dependências apenas de teste:
+  - `testImplementation`: JUnit 4.13.2, Robolectric 4.18.1, Mockito 5.25.0.
+  - `androidTestImplementation`: AndroidX Test ext JUnit 1.3.0, runner/rules
+    1.7.0, Espresso core/intents 3.7.0, UIAutomator 2.4.1.
+- `defaultConfig.testInstrumentationRunner` é
+  `androidx.test.runner.AndroidJUnitRunner`;
+  `testOptions.unitTests.includeAndroidResources = true`.
 
 ## Instalar em um dispositivo
 

@@ -3,8 +3,8 @@
 # Arquitetura
 
 O PEI-P9001 Controller é um aplicativo Android de módulo único e activity única
-escrito em Java. Ele depende apenas de APIs da plataforma Android; o
-`build.gradle` não declara bibliotecas de terceiros.
+escrito em Java. O app não possui dependências de runtime de terceiros; o
+`build.gradle` declara bibliotecas de terceiros apenas para testes.
 
 ## Estrutura do código
 
@@ -23,6 +23,10 @@ res/values/colors.xml, res/values/styles.xml
     Cores e tema Material Light da plataforma
 res/drawable/ic_headphones.xml
     Ícone vetorial do app/launcher
+src/test/java/com/peining/peip9001/
+    Testes JUnit de lógica + testes Robolectric/Mockito da MainActivity
+src/androidTest/java/com/peining/peip9001/
+    Testes AndroidX Test/Espresso no dispositivo
 ```
 
 O `build.gradle` mapeia intencionalmente `src/main/java` para Java, `res/` na
@@ -103,5 +107,11 @@ camada de persistência.
   usam os caminhos antigos com array de bytes.
 - `registerReceiver` usa `Context.RECEIVER_NOT_EXPORTED` no Android 13+.
 - `getParcelableExtra` usa a sobrecarga tipada no Android 13+.
-- O app não possui testes unitários nem de instrumentação. As únicas
-  verificações automatizadas são o build Gradle e o lint Android.
+- A verificação inclui 85 testes unitários JVM (`testDebugUnitTest`: lógica pura
+  e fluxos da `MainActivity` com Robolectric/Mockito) e 9 testes instrumentados
+  (`connectedDebugAndroidTest`: interface, intents, mídia/volume, permissões,
+  ciclo de vida e busca Bluetooth real em dispositivo desbloqueado), além do
+  build Gradle e do lint Android.
+- A `MainActivity` expõe auxiliares estáticos package-private
+  (`requiredPermissionsForSdk`, `propertyNames`, `bytesToHex`) para permitir
+  testes JUnit puros diretos.

@@ -25,13 +25,15 @@
    `NAME.md` and `NAME.pt-BR.md`, plus `README.md` and `README.pt-BR.md`.
 3. Confirm `version.txt` contains the release version. Remember the convention
    to increment `Z` after a successful build for the next delivered build.
-4. Build successfully:
+4. Build and test successfully:
 
    ```bat
    set JAVA_HOME=C:\Desenv\JDKs\jdk-21.0.7
    set PATH=%JAVA_HOME%\bin;%PATH%
-   gradlew.bat assembleDebug
+   gradlew.bat assembleDebug lintDebug testDebugUnitTest connectedDebugAndroidTest
    ```
+
+   (`connectedDebugAndroidTest` requires a connected, unlocked Android device.)
 
 5. Confirm the generated APK metadata (version name and code):
 
@@ -62,6 +64,9 @@ The release body is composed from `RELEASE_X.Y.Z.md` and
 
 ## Current release
 
+- **v1.0.1** — unit and instrumentation test suites.
+  - English: [`RELEASE_1.0.1.md`](../RELEASE_1.0.1.md)
+  - Português: [`RELEASE_1.0.1.pt-BR.md`](../RELEASE_1.0.1.pt-BR.md)
 - **v1.0.0** — initial release.
   - English: [`RELEASE_1.0.0.md`](../RELEASE_1.0.0.md)
   - Português: [`RELEASE_1.0.0.pt-BR.md`](../RELEASE_1.0.0.pt-BR.md)

@@ -60,12 +60,22 @@ Build output:
 build/outputs/apk/debug/PEIP9001Controller-debug.apk
 ```
 
-`build/` is ignored by Git. There are currently no unit-test sources; the
-standard test command exists but has nothing to run:
+`build/` is ignored by Git. Run JVM unit tests and on-device instrumentation
+tests with:
 
 ```bat
 gradlew.bat testDebugUnitTest
+gradlew.bat connectedDebugAndroidTest
 ```
+
+- `src/test` contains JUnit 4 + Robolectric + Mockito tests (pure logic and
+  `MainActivity` with simulated Android framework/Bluetooth objects).
+- `src/androidTest` contains AndroidX Test/Espresso/UIAutomator tests that need
+  a connected Android device with the screen unlocked. Instrumentation tests
+  may enable Bluetooth and change `STREAM_MUSIC` volume, restoring state where
+  practical.
+- Both test source sets run on this host with `gradlew.bat` and a connected
+  moto g14 (Android 14) device.
 
 ## Version handling
 
@@ -89,7 +99,14 @@ gradlew.bat bumpVersion
 - `sourceSets.main` maps `src/main/java`, root `res/`, and
   `src/main/AndroidManifest.xml`.
 - `compileOptions` sets Java 17 compatibility.
-- No third-party dependencies are declared.
+- The app has no third-party runtime dependencies.
+- Test-only dependencies:
+  - `testImplementation`: JUnit 4.13.2, Robolectric 4.18.1, Mockito 5.25.0.
+  - `androidTestImplementation`: AndroidX Test ext JUnit 1.3.0, runner/rules
+    1.7.0, Espresso core/intents 3.7.0, UIAutomator 2.4.1.
+- `defaultConfig.testInstrumentationRunner` is
+  `androidx.test.runner.AndroidJUnitRunner`;
+  `testOptions.unitTests.includeAndroidResources = true`.
 
 ## Installing on a device
 

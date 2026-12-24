@@ -7,7 +7,7 @@ inspecting Bluetooth devices, focused on the **Peining PEI-P9001** earbuds.
 
 - Package: `com.peining.peip9001`
 - Android 8.0+ (`minSdk 26`), `targetSdk 35`, `compileSdk 37`
-- Current version: **1.0.0** (stored in [`version.txt`](version.txt))
+- Current version: **1.0.1** (stored in [`version.txt`](version.txt))
 - Target MAC highlighted in scan results: `41:42:FF:2E:10:54`
 
 ## Features
@@ -81,6 +81,21 @@ set JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=NONE -Djavax.net.ssl.trustStore
 
 More details: [docs/BUILD.md](docs/BUILD.md).
 
+## Testing
+
+The repository includes JVM unit tests (JUnit 4, Robolectric, Mockito) and
+on-device instrumentation tests (AndroidX Test, Espresso, UIAutomator):
+
+```bat
+gradlew.bat testDebugUnitTest
+gradlew.bat connectedDebugAndroidTest
+```
+
+`connectedDebugAndroidTest` requires a connected Android device with the screen
+unlocked. The device tests may enable Bluetooth and change media volume, saving
+and restoring state where practical; Bluetooth-dependent tests are skipped when
+the device has no Bluetooth adapter.
+
 ## Usage
 
 1. Install `PEIP9001Controller-debug.apk` on an Android 8.0+ phone.
@@ -117,6 +132,8 @@ gradlew.bat bumpVersion
 ```text
 src/main/java/com/peining/peip9001/MainActivity.java   UI, media controls, discovery, GATT
 src/main/AndroidManifest.xml                           permissions and app declaration
+src/test/java/com/peining/peip9001/                    JUnit, Robolectric and Mockito unit tests
+src/androidTest/java/com/peining/peip9001/             AndroidX Test/Espresso instrumented tests
 res/                                                   layouts, strings, colors, styles, icon
 docs/                                                  bilingual technical documentation
 version.txt                                            current app version (X.Y.Z)
@@ -135,6 +152,7 @@ All documentation is available in English (default) and Brazilian Portuguese:
 | [User guide](docs/USER_GUIDE.md) | [Guia do usuário](docs/USER_GUIDE.pt-BR.md) |
 | [BLE protocol status](docs/BLE_PROTOCOL.md) | [Status do protocolo BLE](docs/BLE_PROTOCOL.pt-BR.md) |
 | [Release process](docs/RELEASE_PROCESS.md) | [Processo de release](docs/RELEASE_PROCESS.pt-BR.md) |
+| [Release 1.0.1 notes](RELEASE_1.0.1.md) | [Notas da versão 1.0.1](RELEASE_1.0.1.pt-BR.md) |
 | [Release 1.0.0 notes](RELEASE_1.0.0.md) | [Notas da versão 1.0.0](RELEASE_1.0.0.pt-BR.md) |
 
 ## License

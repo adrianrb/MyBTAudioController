@@ -2,13 +2,14 @@
 
 ## Project
 - Single-module Java Android app (`com.peining.peip9001`), **PEI-P9001 Controller**, for controlling media playback and inspecting Bluetooth devices (classic + BLE GATT) of the Peining PEI-P9001 earbuds.
-- Remote: `https://github.com/adrianrb/-MyBTAudioController.git` (branch `main`). Push with the Windows Git client (`C:\Desenv\git\cmd\git.exe`), which uses the Windows credential helper.
+- Remote: `https://github.com/adrianrb/MyBTAudioController.git` (branch `main`). Push with the Windows Git client (`C:\Desenv\git\cmd\git.exe`), which uses the Windows credential helper.
 - Current version: stored in `version.txt` as SemVer `X.Y.Z` (initial release `1.0.0`). Gradle validates the format and derives `versionName = X.Y.Z` and `versionCode = X*10000 + Y*100 + Z`.
 
 ## Build and validation
 - Build the APK with `./gradlew assembleDebug` (`gradlew.bat assembleDebug` on Windows). Output: `build/outputs/apk/debug/PEIP9001Controller-debug.apk`.
 - Run lint with `./gradlew lintDebug`.
-- Run one unit test with `./gradlew testDebugUnitTest --tests 'fully.qualified.TestClass.testMethod'`. No unit-test sources are currently present.
+- Run all JVM unit tests with `./gradlew testDebugUnitTest`; run one test with `./gradlew testDebugUnitTest --tests 'fully.qualified.TestClass.testMethod'`. Tests combine pure JUnit (`MainActivityLogicTest`) with Robolectric/Mockito (`MainActivityRobolectricTest`, `MainActivityRobolectricSmokeTest`).
+- Run instrumentation tests on a connected, unlocked Android device with `./gradlew connectedDebugAndroidTest` (`src/androidTest`, AndroidX Test + Espresso + UIAutomator). These tests may enable Bluetooth and change volume; they save and restore device state where practical.
 - Windows toolchain verified on this host: `JAVA_HOME=C:\Desenv\JDKs\jdk-21.0.7`, Android SDK `C:\Desenv\Android\Sdk` (`local.properties` is machine-specific and ignored). Include `%JAVA_HOME%\bin` in `PATH`. AGP installs Android SDK Platform 37 when needed.
 - If Gradle dependency downloads fail certificate validation on this host, set `JAVA_TOOL_OPTIONS="-Djavax.net.ssl.trustStore=NONE -Djavax.net.ssl.trustStoreType=Windows-ROOT"` to use the Windows certificate store.
 

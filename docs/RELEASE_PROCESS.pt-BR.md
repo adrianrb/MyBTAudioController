@@ -27,13 +27,16 @@
 3. Confirme que o `version.txt` contém a versão da release. Lembre-se da
    convenção de incrementar `Z` após um build bem-sucedido para a próxima
    entrega.
-4. Gere o build com sucesso:
+4. Gere o build e os testes com sucesso:
 
    ```bat
    set JAVA_HOME=C:\Desenv\JDKs\jdk-21.0.7
    set PATH=%JAVA_HOME%\bin;%PATH%
-   gradlew.bat assembleDebug
+   gradlew.bat assembleDebug lintDebug testDebugUnitTest connectedDebugAndroidTest
    ```
+
+   (`connectedDebugAndroidTest` requer um dispositivo Android conectado e
+   desbloqueado.)
 
 5. Confirme os metadados do APK gerado (nome e código da versão):
 
@@ -63,6 +66,9 @@ O corpo do release é composto por `RELEASE_X.Y.Z.md` e
 
 ## Release atual
 
+- **v1.0.1** — suítes de testes unitários e de instrumentação.
+  - English: [`RELEASE_1.0.1.md`](../RELEASE_1.0.1.md)
+  - Português: [`RELEASE_1.0.1.pt-BR.md`](../RELEASE_1.0.1.pt-BR.md)
 - **v1.0.0** — versão inicial.
   - English: [`RELEASE_1.0.0.md`](../RELEASE_1.0.0.md)
   - Português: [`RELEASE_1.0.0.pt-BR.md`](../RELEASE_1.0.0.pt-BR.md)
