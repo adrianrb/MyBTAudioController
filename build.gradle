@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application' version '9.5.3'
+}
+
+// version.txt is the single source of truth for the app version (SemVer X.Y.Z).
+def versionFile = rootProject.file('version.txt')
+def appVersion = versionFile.text.trim()
+if (!(appVersion ==~ /\d+\.\d+\.\d+/)) {
+    throw new GradleException("version.txt must be SemVer X.Y.Z, got: '${appVersion}'")
+}
+def versionParts = appVersion.tokenize('.').collect { it.toInteger() }
+def appVersionCode = versionParts[0] * 10000 + versionParts[1] * 100 + versionParts[2]
+
+android {
+    namespace 'com.peining.peip9001'
+    compileSdk 37
+
+    defaultConfig {
+        applicationId 'com.peining.peip9001'
+        minSdk 26
+        targetSdk 35
+        versionCode appVersionCode
+        versionName appVersion
+    }
+
+    sourceSets {
+        main {
+            java.srcDirs = ['src/main/java']
+            res.srcDirs = ['res']
+            manifest.srcFile 'src/main/AndroidManifest.xml'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Run after a successful build to prepare the patch version for the next build.
+tasks.register('bumpVersion') {
+    group = 'versioning'
+    description = 'Increments the patch (Z) in version.txt (X.Y.Z).'
+    doLast {
+        def current = versionFile.text.trim()
+        if (!(current ==~ /\d+\.\d+\.\d+/)) {
+            throw new GradleException("version.txt must be SemVer X.Y.Z, got: '${current}'")
+        }
+        def parts = current.tokenize('.').collect { it.toInteger() }
+        parts[2] = parts[2] + 1
+        def nextVersion = parts.join('.')
+        versionFile.text = nextVersion + System.lineSeparator()
+        logger.lifecycle("Version bumped to ${nextVersion}")
+    }
+}

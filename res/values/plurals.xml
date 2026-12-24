@@ -1,0 +1,6 @@
+<resources>
+    <plurals name="devices_found">
+        <item quantity="one">%1$d dispositivo encontrado.</item>
+        <item quantity="other">%1$d dispositivos encontrados.</item>
+    </plurals>
+</resources>
